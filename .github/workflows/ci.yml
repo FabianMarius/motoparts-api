@@ -1,0 +1,35 @@
+name: CI
+
+# Cand se ruleaza pipeline-ul: la fiecare push si pull request pe branch-ul main
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Aduce codul din repository in masina virtuala
+      - name: Checkout cod
+        uses: actions/checkout@v4
+
+      # 2. Instaleaza .NET 8 SDK
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      # 3. Descarca pachetele NuGet
+      - name: Restore dependinte
+        run: dotnet restore
+
+      # 4. Compileaza solutia
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      # 5. Ruleaza testele unitare
+      - name: Test
+        run: dotnet test --no-build --configuration Release --verbosity normal

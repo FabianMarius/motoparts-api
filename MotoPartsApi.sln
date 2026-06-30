@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MotoPartsApi", "MotoPartsApi\MotoPartsApi.csproj", "{2501EDA3-C5B9-49BE-B998-A2286C01BB58}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MotoPartsApi.Tests", "MotoPartsApi.Tests\MotoPartsApi.Tests.csproj", "{98B8ADBD-DDB9-45F5-914E-87EB108743DA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2501EDA3-C5B9-49BE-B998-A2286C01BB58}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2501EDA3-C5B9-49BE-B998-A2286C01BB58}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2501EDA3-C5B9-49BE-B998-A2286C01BB58}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2501EDA3-C5B9-49BE-B998-A2286C01BB58}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98B8ADBD-DDB9-45F5-914E-87EB108743DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98B8ADBD-DDB9-45F5-914E-87EB108743DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98B8ADBD-DDB9-45F5-914E-87EB108743DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98B8ADBD-DDB9-45F5-914E-87EB108743DA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

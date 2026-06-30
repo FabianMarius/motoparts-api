@@ -1,0 +1,18 @@
+# Build results
+bin/
+obj/
+
+# SQLite database files (generate local, nu intra in repo)
+*.db
+*.db-shm
+*.db-wal
+
+# Visual Studio / VS Code
+.vs/
+*.user
+
+# Rider
+.idea/
+
+# Rezultate teste
+[Tt]est[Rr]esults/

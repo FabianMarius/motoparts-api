@@ -1,0 +1,40 @@
+@MotoPartsApi_HostAddress = http://localhost:5092
+
+### 1. GET - toate piesele
+GET {{MotoPartsApi_HostAddress}}/api/parts
+Accept: application/json
+
+### 2. GET - o singura piesa (dupa id)
+GET {{MotoPartsApi_HostAddress}}/api/parts/1
+Accept: application/json
+
+### 3. POST - adauga o piesa noua
+POST {{MotoPartsApi_HostAddress}}/api/parts
+Content-Type: application/json
+
+{
+  "name": "Amortizor spate",
+  "partNumber": "YSS-XT600-R",
+  "category": "Suspensie",
+  "price": 540.00,
+  "stock": 5,
+  "compatibleModel": "XT600E",
+  "description": "Amortizor spate reglabil pentru XT600E."
+}
+
+### 4. PUT - modifica piesa cu id 1
+PUT {{MotoPartsApi_HostAddress}}/api/parts/1
+Content-Type: application/json
+
+{
+  "name": "Filtru ulei (premium)",
+  "partNumber": "5GH-13440-60",
+  "category": "Motor",
+  "price": 52.99,
+  "stock": 30,
+  "compatibleModel": "XT600E",
+  "description": "Filtru de ulei premium pentru schimbul periodic."
+}
+
+### 5. DELETE - sterge piesa cu id 2
+DELETE {{MotoPartsApi_HostAddress}}/api/parts/2
