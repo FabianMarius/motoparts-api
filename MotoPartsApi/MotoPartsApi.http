@@ -1,14 +1,14 @@
 @MotoPartsApi_HostAddress = http://localhost:5092
 
-### 1. GET - toate piesele
+### 1. GET - all parts
 GET {{MotoPartsApi_HostAddress}}/api/parts
 Accept: application/json
 
-### 2. GET - o singura piesa (dupa id)
+### 2. GET - a single part (by id)
 GET {{MotoPartsApi_HostAddress}}/api/parts/1
 Accept: application/json
 
-### 3. POST - adauga o piesa noua
+### 3. POST - add a new part
 POST {{MotoPartsApi_HostAddress}}/api/parts
 Content-Type: application/json
 
@@ -22,7 +22,7 @@ Content-Type: application/json
   "description": "Amortizor spate reglabil pentru XT600E."
 }
 
-### 4. PUT - modifica piesa cu id 1
+### 4. PUT - update the part with id 1
 PUT {{MotoPartsApi_HostAddress}}/api/parts/1
 Content-Type: application/json
 
@@ -36,5 +36,5 @@ Content-Type: application/json
   "description": "Filtru de ulei premium pentru schimbul periodic."
 }
 
-### 5. DELETE - sterge piesa cu id 2
+### 5. DELETE - delete the part with id 2
 DELETE {{MotoPartsApi_HostAddress}}/api/parts/2

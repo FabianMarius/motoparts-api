@@ -2,7 +2,7 @@
 bin/
 obj/
 
-# SQLite database files (generate local, nu intra in repo)
+# SQLite database files (generated locally, not committed)
 *.db
 *.db-shm
 *.db-wal
@@ -14,5 +14,5 @@ obj/
 # Rider
 .idea/
 
-# Rezultate teste
+# Test results
 [Tt]est[Rr]esults/

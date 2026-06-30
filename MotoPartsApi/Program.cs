@@ -5,10 +5,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-// Citim connection string-ul din appsettings.json
+// Read the connection string from appsettings.json
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
-// Inregistram AppDbContext si ii spunem sa foloseasca SQLite
+// Register AppDbContext and configure it to use SQLite
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(connectionString));
 
