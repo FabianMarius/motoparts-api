@@ -1,75 +1,79 @@
-# MotoPartsApi — Magazin piese Yamaha XT600E
+# MotoPartsApi — Yamaha XT600E Parts Shop
 
-API REST de tip CRUD pentru gestionarea unui catalog de piese de motocicletă (focus pe **Yamaha XT600E**), construit cu ASP.NET Core și Entity Framework Core.
+A CRUD REST API for managing a catalog of motorcycle parts (focused on the **Yamaha XT600E**), built with ASP.NET Core and Entity Framework Core.
 
-Proiect realizat în scop de învățare: demonstrează un flux complet backend — model → bază de date → API → testare → integrare continuă.
+Built as a learning project: it demonstrates a complete backend flow — model → database → API → testing → continuous integration.
 
-## Stack tehnologic
+## Tech stack
 
-| Componentă | Tehnologie |
+| Component | Technology |
 |---|---|
-| Limbaj | C# (.NET 8) |
-| Framework web | ASP.NET Core Web API |
-| Acces date (ORM) | Entity Framework Core |
-| Bază de date | SQLite (fișier local, fără server) |
-| Testare | xUnit + EF Core InMemory |
+| Language | C# (.NET 8) |
+| Web framework | ASP.NET Core Web API |
+| Data access (ORM) | Entity Framework Core |
+| Database | SQLite (local file, no server) |
+| Testing | xUnit + EF Core InMemory |
 | CI/CD | GitHub Actions |
 
-## Entitatea `Part`
+## The `Part` entity
 
-| Câmp | Tip | Descriere |
+| Field | Type | Description |
 |---|---|---|
-| `Id` | int | Cheie primară (auto-increment) |
-| `Name` | string | Denumirea piesei |
-| `PartNumber` | string | Codul piesei |
-| `Category` | string | Categoria (Motor, Frâne, Transmisie...) |
-| `Price` | decimal | Preț |
-| `Stock` | int | Cantitate în stoc |
-| `CompatibleModel` | string | Model compatibil (ex: XT600E) |
-| `Description` | string | Descriere |
+| `Id` | int | Primary key (auto-increment) |
+| `Name` | string | Part name |
+| `PartNumber` | string | Part code |
+| `Category` | string | Category (Engine, Brakes, Transmission...) |
+| `Price` | decimal | Price |
+| `Stock` | int | Quantity in stock |
+| `CompatibleModel` | string | Compatible model (e.g. XT600E) |
+| `Description` | string | Description |
 
-## Endpoint-uri (CRUD)
+## Endpoints (CRUD)
 
-| Metodă | Rută | Descriere |
+| Method | Route | Description |
 |---|---|---|
-| GET | `/api/parts` | Listează toate piesele |
-| GET | `/api/parts/{id}` | O singură piesă |
-| POST | `/api/parts` | Adaugă o piesă |
-| PUT | `/api/parts/{id}` | Modifică o piesă |
-| DELETE | `/api/parts/{id}` | Șterge o piesă |
+| GET | `/api/parts` | List all parts |
+| GET | `/api/parts/{id}` | Get a single part |
+| POST | `/api/parts` | Add a part |
+| PUT | `/api/parts/{id}` | Update a part |
+| DELETE | `/api/parts/{id}` | Delete a part |
 
-## Cum rulezi local
+## Running locally
 
-Cerințe: [.NET 8 SDK](https://dotnet.microsoft.com/download).
+Requirements: [.NET 8 SDK](https://dotnet.microsoft.com/download).
 
 ```bash
-# 1. Creează baza de date (aplică migrările)
+# 1. Create the database (apply migrations)
 dotnet ef database update --project MotoPartsApi
 
-# 2. Pornește API-ul
+# 2. Start the API
 dotnet run --project MotoPartsApi
 
-# API disponibil la http://localhost:5092
-# Swagger UI la http://localhost:5092/swagger
+# API available at http://localhost:5092
+# Swagger UI at http://localhost:5092/swagger
 ```
 
-Poți testa endpoint-urile cu fișierul `MotoPartsApi/MotoPartsApi.http` direct din VS Code.
+You can test the endpoints using the `MotoPartsApi/MotoPartsApi.http` file directly in VS Code.
 
-## Cum rulezi testele
+## Running the tests
 
 ```bash
 dotnet test
 ```
 
-## Structura proiectului
+## Project structure
 
 ```
 CRUD/
-├── MotoPartsApi/              # Proiectul principal (API)
-│   ├── Models/Part.cs         # Entitatea
-│   ├── Data/AppDbContext.cs   # Contextul EF Core + date seed
-│   ├── Controllers/PartsController.cs  # Endpoint-urile CRUD
-│   └── Migrations/            # Migrările EF Core
-├── MotoPartsApi.Tests/        # Teste unitare (xUnit)
-└── .github/workflows/ci.yml   # Pipeline CI/CD
+├── MotoPartsApi/              # Main project (API)
+│   ├── Models/Part.cs         # The entity
+│   ├── Data/AppDbContext.cs   # EF Core context + seed data
+│   ├── Controllers/PartsController.cs  # CRUD endpoints
+│   └── Migrations/            # EF Core migrations
+├── MotoPartsApi.Tests/        # Unit tests (xUnit)
+└── .github/workflows/ci.yml   # CI/CD pipeline
 ```
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
